@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Chatbot</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f2f2;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .chat-container{
+      width:350px;
+      background:white;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+      overflow:hidden;
+    }
+
+    .chat-header{
+      background:#4CAF50;
+      color:white;
+      padding:15px;
+      text-align:center;
+      font-size:20px;
+      font-weight:bold;
+    }
+
+    .chat-box{
+      height:400px;
+      padding:10px;
+      overflow-y:auto;
+      background:#fafafa;
+    }
+
+    .message{
+      margin:10px 0;
+      padding:10px;
+      border-radius:8px;
+      max-width:80%;
+    }
+
+    .user{
+      background:#DCF8C6;
+      margin-left:auto;
+      text-align:right;
+    }
+
+    .bot{
+      background:#e6e6e6;
+      margin-right:auto;
+    }
+
+    .chat-input{
+      display:flex;
+      border-top:1px solid #ccc;
+    }
+
+    .chat-input input{
+      flex:1;
+      padding:12px;
+      border:none;
+      outline:none;
+    }
+
+    .chat-input button{
+      padding:12px 20px;
+      border:none;
+      background:#4CAF50;
+      color:white;
+      cursor:pointer;
+    }
+
+    .chat-input button:hover{
+      background:#45a049;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chat-container">
+
+    <div class="chat-header">
+      Chatbot
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="message bot">
+        Hello! How can I help you?
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+  </div>
+
+  <script>
+
+    function sendMessage(){
+
+      let input = document.getElementById("userInput");
+      let message = input.value.trim();
+
+      if(message === ""){
+        return;
+      }
+
+      let chatBox = document.getElementById("chatBox");
+
+      // User Message
+      let userMessage = document.createElement("div");
+      userMessage.classList.add("message","user");
+      userMessage.innerText = message;
+      chatBox.appendChild(userMessage);
+
+      // Bot Reply
+      let botMessage = document.createElement("div");
+      botMessage.classList.add("message","bot");
+
+      let reply = "";
+
+      if(message.toLowerCase().includes("hello")){
+        reply = "Hello User!";
+      }
+      else if(message.toLowerCase().includes("how are you")){
+        reply = "I am fine. Thank you!";
+      }
+      else if(message.toLowerCase().includes("name")){
+        reply = "I am a Simple Chatbot.";
+      }
+      else{
+        reply = "Sorry, I don't understand.";
+      }
+
+      botMessage.innerText = reply;
+      chatBox.appendChild(botMessage);
+
+      // Clear input
+      input.value = "";
+
+      // Auto scroll
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+  </script>
+
+</body>
+</html>
